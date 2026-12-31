@@ -1,0 +1,46 @@
+/* What someone wrote keeps the spacing they gave it, as in Pilot Light's editor (its docs/site-conventions.md, chapter 6). */
+
+@layer base {
+  /* A blank line. */
+  [data-written] p:empty::before {
+    content: "\00a0";
+  }
+
+  [data-written] p {
+    margin-top: 0.85em;
+    line-height: 1.7;
+  }
+
+  /* Each step in. */
+  [data-written] [data-indent="1"] {
+    margin-left: 2em;
+  }
+
+  [data-written] [data-indent="2"] {
+    margin-left: 4em;
+  }
+
+  [data-written] [data-indent="3"] {
+    margin-left: 6em;
+  }
+
+  [data-written] [data-indent="4"] {
+    margin-left: 8em;
+  }
+
+  [data-written] [data-indent="5"] {
+    margin-left: 10em;
+  }
+
+  [data-written] [data-indent="6"] {
+    margin-left: 12em;
+  }
+
+  [data-written] [data-indent="7"] {
+    margin-left: 14em;
+  }
+
+  [data-written] [data-indent="8"] {
+    margin-left: 16em;
+  }
+}

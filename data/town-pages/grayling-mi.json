@@ -1,0 +1,372 @@
+{
+  "title": "Seamless Gutters in Grayling, MI",
+  "metaTitle": "Seamless Gutters in Grayling, MI | D&D Seamless Gutters",
+  "description": "Seamless gutter installation, repair and leaf guards in Grayling and Crawford County, MI. D&D Seamless Gutters is based in Mio. Call (989) 787-0392 today.",
+  "byline": "Written and reviewed by Antonio DeFlorio, Owner.",
+  "about": ["In business since 2017, and Antonio has been installing gutters for over 10 years."],
+  "lead": [
+    [
+      "D&D Seamless Gutters is a licensed and insured gutter company (MI License #{license}) based at {street} in Mio, Michigan, and serves Grayling and Crawford County. The crew forms seamless aluminum gutter on site from coil so each roof run goes up as one continuous piece, then fits downspouts and leaf guards. Repairs to existing gutter are handled as well, including resealing corners, resetting pitch and adding downspouts. We cover the properties along the AuSable, out towards Lake Margrethe and Frederic, and down into Roscommon County around Higgins Lake. Call ",
+      {
+        "to": "call"
+      },
+      " or email ",
+      {
+        "to": "write"
+      },
+      " for a quote."
+    ]
+  ],
+  "services": {
+    "title": "Our Gutter Services in Grayling, MI",
+    "items": [
+      {
+        "name": "Gutter Installation",
+        "words": "Aluminum or copper, 5-inch or 6-inch, about 50 colors to match the cabin or house. One piece from corner to corner, with no seams in the run to leak.",
+        "href": "/gutter-installation"
+      },
+      {
+        "name": "Gutter Repair",
+        "words": "We fix sagging runs, leaking corners, and gutters that pulled off the fascia. If a run is past fixing, we will tell you.",
+        "href": "/gutter-repair"
+      },
+      {
+        "name": "Gutter Cleaning",
+        "words": "A fall cleaning before you close up the cabin is the cheapest thing you can do to protect it over the winter.",
+        "href": "/contact-seamless-gutter-experts"
+      },
+      {
+        "name": "Gutter Guards",
+        "words": "Grayling is pine country. Guards keep white pine needles and oak leaves out so the gutters keep working while the cabin sits empty.",
+        "href": "/leaf-guards"
+      },
+      {
+        "name": "Snow Bars for Metal Roofs",
+        "words": "A lot of cabins up here have metal roofs. Snow bars stop the snow from sliding off in one heavy sheet and taking the gutters with it.",
+        "href": "/snow-bars"
+      },
+      {
+        "name": "Pole Barns and Garages",
+        "words": "We do pole barns, detached garages, and barndominiums too. Big roofs dump a lot of water, so these usually get 6-inch gutters.",
+        "href": "/snow-bars"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "title": "Does D&D Seamless Gutters cover Grayling and Crawford County?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": [
+            "Yes. Grayling is one of the towns the crew covers from Mio, alongside Alpena, Tawas City, West Branch, Oscoda, Gaylord, Hubbard Lake and Lewiston. That takes in most of Crawford County, and we work in Roscommon County too."
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            ["Grayling and the neighborhoods either side of the AuSable"],
+            ["Lake Margrethe properties"],
+            ["Frederic and the north end of the county"],
+            ["Higgins Lake and the rest of Roscommon County"],
+            ["River cabins and seasonal places off the two track roads"],
+            ["Garages, bunkhouses and pole barns as well as the main house"]
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            "See ",
+            {
+              "words": "every area we cover",
+              "to": "/contact-seamless-gutter-experts"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Why does tree cover around Grayling matter so much for gutters?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": [
+            "Grayling sits in pine country. That is the draw and it is also the problem. Different pines behave differently in a gutter, and the one over your roof decides how often it needs clearing."
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            {
+              "words": "Jack pine.",
+              "bold": true
+            },
+            " Short, stiff needles that fall in clumps still attached to the twig. They do not pack as tightly as white pine but they bridge across a gutter guard opening and build a mat on top."
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            {
+              "words": "White pine.",
+              "bold": true
+            },
+            " Long, soft needles that drop as individual strands and settle into a dense wet felt in the bottom of a gutter. This is the one that defeats cheap mesh, because a single needle is thin enough to stand upright in the hole and hold the next one."
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            {
+              "words": "Oak and maple.",
+              "bold": true
+            },
+            " Leaf litter is the obvious one, but oak is the late one. Oak holds its leaves after everything else has dropped, so a gutter cleared in early October can be loaded again by the second week of November."
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            "There is a longer article on the blog comparing ",
+            {
+              "words": "white pine, red pine or jack pine",
+              "post": "white-pine-or-jack-pine-what-is-really-clogging-your-gutters"
+            },
+            " needle drop in gutters if you want the detail, and one on ",
+            {
+              "words": "how leaf guards pay for themselves in Grayling",
+              "post": "how-leaf-guards-can-save-you-money-and-extend-your-gutter-life-in-grayling"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What does winter do to gutters in Crawford County?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": ["Grayling gets cold earlier and harder than most of the lower peninsula, and that changes what goes wrong."]
+        },
+        {
+          "kind": "steps",
+          "items": [
+            ["A loaded gutter holds water instead of draining it"],
+            ["That water freezes and the ice sits in the trough"],
+            ["Ice has weight, and the hangers were sized for water, not ice"],
+            ["Melt off the roof backs up behind the ice and runs over the back edge of the gutter"],
+            ["The water that goes over the back edge goes into the fascia board and then the soffit"],
+            ["By spring the gutter is sagging, the fascia is soft, and the repair is now carpentry rather than gutter work"]
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            "That is the sequence that turns a cheap problem into an expensive one, and it is the reason a clear, properly pitched gutter matters more here than it does further south. The ",
+            {
+              "words": "ice dams and gutters in Northern Michigan",
+              "post": "ice-dams-and-gutters-in-northern-michigan"
+            },
+            " article goes further into it."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What do seamless gutters cost in Grayling?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": [
+            "Gutter is quoted by the foot of roof edge, plus downspouts, plus extras like leaf guards. What moves the number is total length, the number of inside and outside corners, and the height of the runs. Most of our jobs run $8 to $13 per foot, and the average job comes out around $1,600. Gutter size and building height move it the most, and the measurement and written price are free."
+          ]
+        },
+        {
+          "kind": "table",
+          "heads": ["Decision", "What it changes", "When it matters in Grayling"],
+          "rows": [
+            [["Gutter size"], ["How much water the trough can carry before it overflows"], ["Large roof areas and steep roofs that dump fast during a thaw"]],
+            [["Number of downspouts"], ["How quickly a full gutter empties"], ["Long runs under heavy tree cover, where the far end backs up first"]],
+            [["Leaf guards"], ["How often somebody has to go up a ladder"], ["Any property under white pine, and any cabin nobody visits in autumn"]],
+            [["Hanger spacing"], ["How much ice weight the system takes before it sags"], ["Everywhere in Crawford County, because the ice load is the real load"]]
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            "We install K-style gutter in 5 inch and 6 inch every day. 5 inch is standard for most homes. 6 inch is for steep rooflines and bigger roofs that move a lot of water fast, which is common on Northern Michigan pitches. Bigger is not automatically better, because an oversized trough on a small roof just collects more debris. More on ",
+            {
+              "words": "seamless gutter installation",
+              "to": "/gutter-installation"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Do you work on cabins where nobody is there?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": [
+            "A lot of Crawford County property is seasonal. The owner is downstate, the place sits empty from November, and nobody sees the gutter fail until spring. That is fine with us. Nobody needs to be home and we do not need to get inside. We just need access around the outside of the house and any pets put up. Plenty of our installs happen without us ever meeting the owner in person."
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            {
+              "words": "If your place sits empty over winter:",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            ["Get the gutter cleared before you close it up, not after"],
+            ["Make sure every downspout actually discharges away from the foundation"],
+            ["Have somebody look at it after the first big thaw, not in May"],
+            ["Photograph the gutter line in autumn so you can compare in spring"],
+            [
+              {
+                "words": "Leaf guards",
+                "to": "/leaf-guards"
+              },
+              " earn their keep fastest on a place nobody visits"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Can you repair gutters instead of replacing them?",
+      "blocks": [
+        {
+          "kind": "words",
+          "words": [
+            "Often, yes. If the gutter itself is straight and sound, the usual ",
+            {
+              "words": "gutter repair",
+              "to": "/gutter-repair"
+            },
+            " fixes are resealing corners that have started to weep, resetting a run that has lost its pitch, replacing hangers that have pulled out of soft fascia, and adding a downspout where one is not keeping up. Replacing the whole system is the right call when the gutter is bent, pulling away, or so old that the aluminum has gone brittle."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What should I ask before hiring a gutter installer in Grayling?",
+      "blocks": [
+        {
+          "kind": "list",
+          "items": [
+            ["Are you licensed in Michigan, and will you give me the number"],
+            ["Is the gutter formed on site or delivered in lengths"],
+            ["How far apart are the hangers going, given the ice load up here"],
+            ["What happens if a corner seal fails in two winters"],
+            ["Will you check the fascia first and tell me if it is soft"],
+            ["Do you fit leaf guards that actually handle white pine needles"]
+          ]
+        },
+        {
+          "kind": "words",
+          "words": [
+            "Ask us any of those on the phone at ",
+            {
+              "to": "call"
+            },
+            ", or ",
+            {
+              "words": "request a quote",
+              "to": "/contact-seamless-gutter-experts"
+            },
+            ". If you are weighing timing, read ",
+            {
+              "words": "whether gutters can go up in winter",
+              "post": "can-you-install-seamless-gutters-in-winter-in-northern-michigan"
+            },
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "warranty": [
+    {
+      "kind": "words",
+      "words": [
+        "When you hire D&D Seamless Gutters for seamless gutter work, we measure your home and give you a clear, written price before any work starts. No surprises and no pressure. Our seamless gutter installations are backed by a 25-year limited warranty. 25 year warranty covers workmanship as well when our suggestions are followed (gutter size, downspout placement, etc), as specified in ",
+        {
+          "words": "our warranty page",
+          "to": "/warranty"
+        },
+        "."
+      ]
+    }
+  ],
+  "more": [
+    {
+      "name": "We Know What We Do",
+      "words": "worked with more than 5,000 homes since 2017"
+    },
+    {
+      "name": "Based in Mio, MI",
+      "words": "short drive from Lewiston"
+    }
+  ],
+  "questions": {
+    "title": "FAQs for Gutters in Grayling, MI",
+    "items": [
+      {
+        "asks": "Do you install seamless gutters in Grayling, MI?",
+        "answer": [
+          [
+            "Yes. Grayling and Crawford County are inside the service area we run out of Mio, and so is Roscommon County, including Higgins Lake. Homes, cabins and outbuildings are all covered. Call ",
+            {
+              "to": "call"
+            },
+            " for a quote."
+          ]
+        ]
+      },
+      {
+        "asks": "Why are seamless gutters better for a cold climate?",
+        "answer": [
+          [
+            "Because almost all gutter failures start at a joint. Sectional gutter has a joint every ten feet, and every one of those is somewhere water can get into, freeze, expand and work the seal loose. Seamless gutter is formed on site to the length of the roof, so the only joints are at corners and end caps."
+          ]
+        ]
+      },
+      {
+        "asks": "How often do gutters need clearing under pine trees?",
+        "answer": [
+          [
+            "Under white pine, usually twice a year as a minimum, and sometimes more. Needles drop over a long window rather than all at once, so a gutter cleared in September can be loaded again by November. Leaf guards are the way out of that cycle."
+          ]
+        ]
+      },
+      {
+        "asks": "Do I need bigger gutters on a steep roof?",
+        "answer": [
+          [
+            "A steep roof moves water fast, so the trough and the downspouts have to be able to take it during a thaw or a heavy rain. That is more often about adding downspouts than about going up a size. We install 5 inch and 6 inch, and 6 inch is the usual call on steep or large roofs."
+          ]
+        ]
+      },
+      {
+        "asks": "Can you work on a cabin while I am downstate?",
+        "answer": [["Yes. Seasonal property is a normal part of the work up here. Nobody needs to be home and we do not need to get inside, just access around the outside and pets put up."]]
+      },
+      {
+        "asks": "Is November too late to put gutters on in Grayling?",
+        "answer": [
+          ["Grayling gets winter early, so late season work depends on the weather and the schedule rather than a date on a calendar. We are usually booking about 2 to 3 weeks out, sometimes sooner."]
+        ]
+      }
+    ]
+  }
+}

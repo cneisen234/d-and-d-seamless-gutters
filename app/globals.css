@@ -1,0 +1,2362 @@
+@import "tailwindcss";
+@import "./behavior.css";
+@import "./frame.css";
+@import "./gallery.css";
+@import "./written.css";
+
+/* D & D Seamless Gutters.
+
+   Everything comes from their own logo: a red roofline with white dormers, on navy. The roof's slope tops every photo,
+   and the slant at its end cuts every button. Their slogan is "Seamless from start to finish!", so one gutter runs the
+   whole page without a break: along the top of each section, down its side into the next, and out at the bottom of the
+   footer. The hero follows the four seasons their gutters have to live through. */
+
+:root {
+  /* Measured in their logos. */
+  --roof: #b5121b; /* the roof: the main buttons, the one word that counts, the slope over a photo */
+  --roof-lit: #c4161f;
+  --roof-shade: #a81019;
+  --roof-dark: #7d0c13;
+  --roof-bright: #dd4a51;
+  --navy: #062940; /* the background of their Renovations logo: headings, and the deep parts of the page */
+  --trim: #6d6e71; /* the line under the roof's edge */
+  --white: #ffffff; /* the dormers' trim, and what's written on navy and red */
+  --siding: #b3b3b3; /* the dormers */
+  --glass: #4f8290; /* the dormers' windows: the ring around what the keyboard is on */
+
+  /* Snow light: the quiet colors everything stands on. */
+  --snow-page: #e9eff2;
+  --snow-wall: #f8fafa;
+  --slate: #46596a;
+  --line: #cfd9df;
+  --field-ink: #c9d6df;
+
+  /* Pilot Light reads these names (its docs/site-conventions.md). */
+  --background: var(--snow-page);
+  --foreground: var(--navy);
+  --surface: var(--snow-wall);
+  --border: var(--line);
+  --muted-foreground: var(--slate);
+  --brand: var(--roof);
+  --brand-foreground: var(--white);
+  --font-body: var(--font-nunito-sans);
+  --font-heading: var(--font-adamina);
+  --outline: var(--line);
+  --outline-width: 1.5px;
+  --radius: 0px;
+  --radius-field: 3px;
+  --radius-button: 0px;
+  --shadow: 0 22px 26px rgb(6 20 32 / 0.22);
+  --shadow-button: none;
+  --shadow-gutter: 0 1px 0 rgb(0 0 0 / 0.25), 0 14px 18px -8px rgb(6 20 32 / 0.42);
+  --shadow-spout: 8px 0 16px -6px rgb(6 20 32 / 0.28);
+  --shadow-strap: 0 3px 5px -1px rgb(0 0 0 / 0.35);
+  --shadow-sign: 0 14px 26px -8px rgb(6 20 32 / 0.5);
+  --shadow-swatch: 0 0 0 1px rgb(0 0 0 / 0.18);
+  --brand-soft: #f7e3e4;
+  --brand-soft-foreground: #8e0c14;
+
+  --font-label: var(--font-barlow);
+  --font-hand: var(--font-shadows);
+
+  /* The page's edges, the run, and the room beside it. */
+  --edge: max(1.25rem, 4vw, calc((100vw - 80rem) / 2));
+  --spout: 1.75rem;
+  --gutter: 2.125rem;
+  --beside-run: calc(var(--edge) + 5.25rem);
+  --air: clamp(4.75rem, 9vw, 8.25rem);
+
+  /* The room between things in a section: under a heading, and between one subject and the next. */
+  --under: 3.5rem;
+  --between: clamp(4rem, 7vw, 6rem);
+
+  /* What the seasons bring. */
+  --sky-dusk: #7f9db1;
+  --snow: var(--white);
+  --snow-shade: #c3d5e0;
+  --ice: rgb(178 208 224 / 0.55);
+  --leaf-red: var(--roof);
+  --leaf-orange: #c8641f;
+  --leaf-gold: #dda032;
+  --leaf-brown: #8a4b1e;
+  --leaf-vein: rgb(59 26 8 / 0.45);
+  --needle: #5f6b34;
+  --needle-dry: #a4632a;
+
+  /* The splash block. */
+  --stone: #9ea3a6;
+  --stone-light: #c4c8ca;
+  --stone-dark: #7f8588;
+
+  /* A shingle roof, and the dark inside an open gutter. */
+  --shingle: #5d5752;
+  --shingle-lit: #6e6761;
+  --shingle-shade: #3f3a36;
+  --gutter-inside: #0a1a26;
+
+  --open: #62c486; /* they're open, or it fits, on navy */
+  --open-deep: #1f7a43; /* the same, on a pale page */
+  --metal: #b9c0c4; /* the yard sign's wires */
+
+  @variant max-links {
+    --spout: 1.0625rem;
+    --gutter: 1.5rem;
+    --beside-run: 3.25rem;
+  }
+}
+
+/* The gutter's color, and its light and shade. */
+:root,
+[data-finish] {
+  --finish: #edefef;
+  --finish-light: color-mix(in oklab, var(--finish), white 45%);
+  --finish-soft: color-mix(in oklab, var(--finish), black 12%);
+  --finish-shade: color-mix(in oklab, var(--finish), black 25%);
+  --finish-line: color-mix(in oklab, var(--finish), black 36%);
+}
+
+[data-finish="black"] {
+  --finish: #2a2c2f;
+}
+
+[data-finish="copper"] {
+  --finish: #b56b4b;
+}
+
+[data-finish="tan"] {
+  --finish: #b9a489;
+}
+
+@theme {
+  --breakpoint-lg: 58rem;
+}
+
+@layer base {
+  body {
+    background: var(--surface);
+    color: var(--foreground);
+    font:
+      400 1.0625rem/1.65 var(--font-body),
+      sans-serif;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--glass);
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2 {
+    font:
+      400 clamp(2.05rem, 3.6vw, 3.1rem) / 1.08 var(--font-heading),
+      serif;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.45rem, 4.1vw, 3.75rem);
+  }
+
+  h1 em {
+    color: var(--roof);
+    font-style: normal;
+  }
+
+  h3 {
+    font:
+      600 1.45rem/1.2 var(--font-label),
+      sans-serif;
+    text-wrap: balance;
+  }
+
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  /* Their words begin small, after the name of the thing. */
+  :is([data-service], [data-points]) p::first-letter {
+    text-transform: uppercase;
+  }
+
+  :where(main, footer) p {
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+
+  [data-tone="field"] {
+    --surface: var(--navy);
+    --glass: var(--white);
+    background: var(--navy);
+    color: var(--white);
+
+    & :is(p, li) {
+      color: var(--field-ink);
+    }
+
+    & strong {
+      color: var(--white);
+    }
+
+    & p a {
+      color: var(--white);
+      text-decoration-color: var(--roof-bright);
+    }
+  }
+
+  [data-tone="page"] {
+    background: var(--snow-page);
+  }
+
+  [data-tone="wall"] {
+    background: var(--snow-wall);
+  }
+
+  [data-hand] {
+    color: var(--roof);
+    font:
+      400 1.45rem/1.1 var(--font-hand),
+      cursive;
+  }
+
+  /* A link inside a sentence. */
+  main p a,
+  [data-written] li a {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  :is(main p, [data-points], [data-map], [data-areas], [data-written] li) a {
+    text-decoration: underline 2px var(--roof);
+    text-underline-offset: 0.25em;
+  }
+
+  [data-look] {
+    font:
+      600 1.075rem/1.2 var(--font-label),
+      sans-serif;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* Cut on the slant at the end of their roof. */
+  [data-look="main"] {
+    position: relative;
+    display: inline-flex;
+    min-height: 3.375rem;
+    align-items: center;
+    padding: 0 2.375rem 0 1.5rem;
+    color: var(--white);
+    isolation: isolate;
+
+    @variant max-links {
+      white-space: normal;
+    }
+
+    &::before {
+      position: absolute;
+      z-index: -1;
+      background: var(--roof);
+      clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 100%, 0 100%);
+      content: "";
+      inset: 0;
+      transition: background-color 200ms;
+    }
+
+    &:hover::before {
+      background: var(--brand-soft-foreground);
+    }
+
+    &[aria-disabled="true"]::before {
+      background: var(--slate);
+    }
+  }
+
+  [data-look="line"] {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: underline 2px var(--roof);
+    text-underline-offset: 0.5em;
+    transition: text-underline-offset 200ms;
+
+    &:hover {
+      text-underline-offset: 0.35em;
+    }
+  }
+
+  [data-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+
+  [data-header] {
+    background: var(--snow-wall);
+  }
+
+  [data-bar] {
+    padding: 0.5rem var(--edge);
+  }
+
+  [data-bar] [data-look="main"] {
+    min-height: 2.75rem;
+  }
+
+  [data-logo] img {
+    width: 6.5rem;
+
+    @variant max-links {
+      width: 5.75rem;
+    }
+  }
+
+  :is([data-menu], [data-phone-menu]) :is(a, button):not([data-look], [data-logo], [data-menu-button]) {
+    font:
+      600 1.05rem/1.2 var(--font-label),
+      sans-serif;
+  }
+
+  [data-menu] {
+    gap: 1.75rem;
+  }
+
+  :is([data-menu], [data-phone-menu]) :is([aria-current="page"], [data-here="true"]) {
+    text-decoration: underline 3px var(--roof);
+    text-underline-offset: 0.55em;
+  }
+
+  [data-menu] > [data-category] > ul {
+    border-top: 5px solid var(--roof);
+    background: var(--snow-wall);
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+  }
+
+  [data-phone-menu] {
+    background: var(--snow-wall);
+    color: var(--navy);
+
+    & [data-phone-links] :is(a, button) {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* On the same line as the logo. */
+  [data-phone-links] {
+    margin-inline: var(--edge);
+  }
+
+  [data-phone-main] {
+    padding-inline: var(--edge);
+  }
+
+  [data-skip]:focus {
+    padding: 0.75rem 1.25rem;
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  [data-section],
+  [data-footer] {
+    position: relative;
+    padding-block: calc(var(--air) + 1rem) var(--air);
+    padding-inline: var(--edge);
+  }
+
+  /* The slanted end of a photo's roof needs a little room. */
+  [data-section="left"] {
+    padding-right: max(var(--edge), 2.875rem);
+    padding-left: var(--beside-run);
+
+    @variant max-links {
+      padding-right: 1.25rem;
+    }
+  }
+
+  [data-section="right"],
+  [data-footer] {
+    padding-right: var(--beside-run);
+  }
+
+  /* The one place that spaces what stands in a section. A new subject brings its own heading, and gets more room. */
+  [data-section] > :not([data-run]) + * {
+    margin-top: var(--under);
+  }
+
+  [data-section] > :not([data-run]) + :is(h2, h3, [data-band], [data-call], .beside:has(h2)),
+  [data-section] > :is(.beside:has(h1), [data-band], [data-gallery]) + * {
+    margin-top: var(--between);
+  }
+
+  [data-section] > :is(h1, h2, h3) + * {
+    margin-top: var(--under);
+  }
+
+  [data-section] > :is(p:not([data-lead]), .stack) {
+    max-width: 48rem;
+  }
+
+  [data-gutter],
+  [data-spout] {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  [data-gutter] {
+    z-index: 1;
+    top: calc(var(--gutter) / -2);
+    right: calc(var(--edge) - 1rem);
+    left: calc(var(--edge) - 1rem);
+    height: var(--gutter);
+    border-radius: 2px 2px 5px 5px;
+    background: linear-gradient(
+      to bottom,
+      var(--finish-light) 0 9%,
+      var(--finish-line) 9% 13%,
+      var(--finish) 16% 34%,
+      var(--finish-soft) 52%,
+      var(--finish-shade) 60%,
+      var(--finish-light) 64% 68%,
+      var(--finish) 72%,
+      var(--finish-soft) 92%,
+      var(--finish-line)
+    );
+    box-shadow: var(--shadow-gutter);
+
+    /* Its two end caps. */
+    &::before,
+    &::after {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 5px;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--finish-light), var(--finish-shade));
+      content: "";
+    }
+
+    &::before {
+      left: -1px;
+    }
+
+    &::after {
+      right: -1px;
+    }
+  }
+
+  /* The first stretch hangs whole: under Home's hero, or right under the header. */
+  :is([data-hero] + [data-section], [data-section]:first-child) [data-gutter] {
+    top: 0;
+  }
+
+  [data-spout] {
+    top: 0;
+    bottom: 0;
+    width: var(--spout);
+    background: linear-gradient(
+      to right,
+      var(--finish-line) 0 4%,
+      var(--finish-light) 8% 14%,
+      var(--finish) 20% 30%,
+      var(--finish-shade) 33%,
+      var(--finish-light) 38%,
+      var(--finish) 44% 57%,
+      var(--finish-shade) 61%,
+      var(--finish-light) 66%,
+      var(--finish-soft) 74% 86%,
+      var(--finish-line)
+    );
+    box-shadow: var(--shadow-spout);
+
+    /* The straps that hold it to the wall. */
+    &::before,
+    &::after {
+      position: absolute;
+      right: -5px;
+      left: -5px;
+      height: 15px;
+      content: "";
+    }
+
+    &::before {
+      top: 19%;
+    }
+
+    &::after {
+      top: 76%;
+    }
+  }
+
+  /* A strap around the downspout. */
+  [data-spout]::before,
+  [data-spout]::after,
+  [data-steps] li::after {
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--finish-light), var(--finish) 30%, var(--finish-shade));
+    box-shadow: var(--shadow-strap);
+  }
+
+  [data-run="left"] [data-spout] {
+    left: calc(var(--edge) + 0.875rem);
+  }
+
+  [data-run="right"] [data-spout] {
+    right: calc(var(--edge) + 0.875rem);
+  }
+
+  [data-icicles] {
+    position: absolute;
+    top: calc(var(--gutter) / 2 - 2px);
+    left: var(--edge);
+    max-width: calc(100% - 2 * var(--edge));
+    height: 4.625rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  [data-run-end] {
+    position: absolute;
+    right: calc(var(--edge) + 0.375rem);
+    bottom: 0;
+    width: 11.875rem;
+  }
+
+  [data-footer] [data-spout] {
+    bottom: 6.5rem;
+  }
+
+  @variant max-links {
+    [data-gutter] {
+      right: 0.25rem;
+      left: 0.25rem;
+    }
+
+    [data-run="left"] [data-spout] {
+      left: 0.625rem;
+    }
+
+    [data-run="right"] [data-spout] {
+      right: 0.625rem;
+    }
+
+    [data-spout]::before,
+    [data-spout]::after {
+      right: -3px;
+      left: -3px;
+      height: 11px;
+    }
+
+    [data-run-end] {
+      right: 0.3125rem;
+      width: 7.25rem;
+    }
+
+    [data-footer] [data-spout] {
+      bottom: 4.125rem;
+    }
+  }
+
+  /* Every picture and drawing is cut on the slope of their roof. */
+  :is(
+    [data-roof-photo] [data-picture],
+    [data-cards] [data-picture],
+    [data-services] li [data-picture],
+    [data-guard-drawing],
+    [data-coverage] > div > svg,
+    [data-map] svg:not([data-roofline]),
+    [data-snow-load] svg
+  ) {
+    clip-path: polygon(0 0, 100% var(--slope, 10%), 100% 100%, 0 100%);
+  }
+
+  @variant max-links {
+    [data-roof-kinds] svg {
+      clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 100%);
+    }
+  }
+
+  /* The slope of their roof over a photo, with its slanted end past the photo's edge. */
+  [data-roof-photo] {
+    position: relative;
+    filter: drop-shadow(var(--shadow));
+
+    /* Room for its roof under the words above it. */
+    .stack > :not(:first-child)& {
+      margin-top: 1.25rem;
+    }
+
+    @variant max-links {
+      .beside > :not(:first-child)& {
+        margin-top: 1rem;
+      }
+    }
+
+    & [data-picture] {
+      aspect-ratio: var(--shape);
+      --slope: 11%;
+    }
+
+    &::before {
+      position: absolute;
+      z-index: 1;
+      top: -0.8rem;
+      left: -0.8rem;
+      width: calc(100% + 3.375rem);
+      background: linear-gradient(100deg, var(--roof-lit), var(--roof-shade));
+      aspect-ratio: calc(var(--shape) / 0.165);
+      clip-path: polygon(0 0, 94.5% 74%, 100% 100%, 0 17%);
+      content: "";
+
+      @variant max-links {
+        top: -0.625rem;
+        left: -0.5625rem;
+        width: calc(100% + 1.5rem);
+      }
+    }
+  }
+
+  [data-hero] {
+    --sky: #c9d8e3;
+    --low-sky: #eaf1f5;
+    --glass: var(--navy); /* the ring has to show against the sky */
+    position: relative;
+    display: grid;
+    background: linear-gradient(var(--sky), var(--low-sky));
+    overflow-x: clip;
+
+    @variant links {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+      gap: clamp(1.75rem, 4vw, 4rem);
+    }
+
+    & p {
+      color: var(--navy);
+    }
+
+    & [data-hand] {
+      color: var(--roof);
+    }
+  }
+
+  [data-season="spring"] {
+    --sky: #cfe0e2;
+    --low-sky: #edf4f2;
+  }
+
+  [data-season="summer"] {
+    --sky: #bfddf0;
+    --low-sky: #eff7fb;
+  }
+
+  [data-season="fall"] {
+    --sky: #e6ddd0;
+    --low-sky: #f6f1ea;
+  }
+
+  [data-hero-words] {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 3.25rem var(--edge) 4rem;
+
+    & > :first-child {
+      margin-bottom: -0.75rem;
+    }
+
+    & > :last-child {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    @variant links {
+      padding-right: 0;
+    }
+
+    @variant max-links {
+      padding-block: 2rem;
+    }
+  }
+
+  [data-season-says] {
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--roof);
+    font-size: 1.125rem;
+  }
+
+  [data-hero-photo] {
+    position: relative;
+    min-height: clamp(21rem, 46vw, 40rem);
+
+    & > img {
+      object-fit: cover;
+    }
+  }
+
+  [data-yard-sign] {
+    position: absolute;
+    bottom: 3.25rem;
+    left: clamp(1rem, 2.4vw, 2.125rem);
+    width: 16.5rem;
+    isolation: isolate;
+    transform: rotate(-2.5deg);
+
+    & > div {
+      position: relative;
+      z-index: 1;
+      padding: 0.875rem 1.125rem;
+      border: 3px solid var(--white);
+      border-radius: 5px;
+      background: var(--navy);
+      box-shadow: var(--shadow-sign);
+    }
+
+    & p {
+      color: var(--field-ink);
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    & [data-open-status] {
+      margin-bottom: 0.375rem;
+      color: var(--white);
+      font:
+        400 1.35rem/1.15 var(--font-heading),
+        serif;
+    }
+
+    /* Its two wires, into the ground. */
+    &::before,
+    &::after {
+      position: absolute;
+      top: 80%;
+      width: 4px;
+      height: 5rem;
+      background: var(--metal);
+      content: "";
+    }
+
+    &::before {
+      left: 2.75rem;
+    }
+
+    &::after {
+      right: 2.75rem;
+    }
+
+    @variant max-links {
+      left: 0.75rem;
+      width: 11.5rem;
+
+      & > div {
+        padding: 0.625rem 0.75rem;
+      }
+
+      & [data-open-status] {
+        font-size: 1.05rem;
+      }
+
+      & p {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  /* A light beside the words, on while they're open. */
+  [data-open-status] {
+    position: relative;
+    padding-left: 1.375rem;
+
+    &::before {
+      position: absolute;
+      top: 0.3em;
+      left: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      border: 3px solid var(--white);
+      border-radius: 50%;
+      content: "";
+    }
+
+    &[data-open="true"]::before {
+      border-color: var(--open);
+      background: var(--open);
+    }
+  }
+
+  [data-season-edge] {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    max-width: none;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  /* Buttons to pick one of several. */
+  :is([data-finishes], [data-names]) button {
+    border: 1.5px solid var(--glass);
+    border-radius: var(--radius-field);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    &[aria-pressed="true"] {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+    }
+  }
+
+  [data-finishes] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+
+    & button {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0 1rem 0 0.4375rem;
+    }
+
+    & span {
+      width: 2.75rem;
+      height: 1.625rem;
+      border-radius: 2px;
+      background: linear-gradient(
+        var(--finish-light) 0 12%,
+        var(--finish-line) 12% 17%,
+        var(--finish) 22% 48%,
+        var(--finish-shade) 60%,
+        var(--finish-light) 66%,
+        var(--finish) 74%,
+        var(--finish-shade)
+      );
+      box-shadow: var(--shadow-swatch);
+    }
+  }
+
+  [data-services] {
+    display: grid;
+    gap: 3rem clamp(2rem, 4.6vw, 4.25rem);
+
+    @variant links {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+
+    & > ul {
+      display: grid;
+      align-content: space-between;
+      gap: 1.75rem;
+    }
+
+    & li {
+      display: grid;
+      align-items: center;
+      gap: 1.375rem;
+      grid-template-columns: 7.75rem minmax(0, 1fr);
+
+      @variant max-links {
+        gap: 1rem;
+        grid-template-columns: 6rem minmax(0, 1fr);
+      }
+
+      & [data-picture] {
+        aspect-ratio: 1;
+        --slope: 14%;
+      }
+    }
+  }
+
+  [data-service] {
+    position: relative;
+
+    & h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    & a::after {
+      position: absolute;
+      z-index: 2;
+      content: "";
+      inset: 0;
+    }
+
+    & a:hover {
+      color: var(--roof);
+    }
+
+    & > [data-roof-photo] {
+      margin-bottom: 1.5rem;
+    }
+
+    & > [data-roof-photo] + div h3 {
+      font-size: 1.85rem;
+    }
+  }
+
+  [data-band] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding: 1.625rem 4.5rem 1.625rem 2rem;
+    background: var(--navy);
+    clip-path: polygon(0 0, calc(100% - 3rem) 0, 100% 100%, 0 100%);
+
+    & p {
+      color: var(--field-ink);
+      font:
+        600 1.15rem/1.2 var(--font-label),
+        sans-serif;
+    }
+
+    & :is(p + p, h2) {
+      flex: 1;
+      color: var(--white);
+      font:
+        400 clamp(1.5rem, 2.6vw, 2.1rem) / 1.2 var(--font-heading),
+        serif;
+    }
+
+    & span {
+      white-space: nowrap;
+
+      &::before {
+        display: inline-block;
+        width: 0.4em;
+        height: 0.4em;
+        margin: 0 0.5em 0.15em 0.3em;
+        background: var(--roof-lit);
+        content: "";
+        transform: rotate(45deg);
+      }
+    }
+
+    & [data-look]:focus-visible {
+      outline-color: var(--white);
+    }
+
+    @variant max-links {
+      display: grid;
+      justify-items: start;
+      padding: 1.5rem 1.25rem 1.75rem;
+
+      & span {
+        display: block;
+
+        &::before {
+          display: none;
+        }
+      }
+
+      clip-path: polygon(0 0, calc(100% - 1.5rem) 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* Two, three or four across, whatever there's room for. */
+  [data-points] {
+    display: grid;
+    gap: 2.125rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+
+    & li {
+      padding-top: 1.125rem;
+      border-top: 2px solid color-mix(in oklab, currentColor, transparent 70%);
+    }
+
+    & strong {
+      display: block;
+      font:
+        600 1.35rem/1.2 var(--font-label),
+        sans-serif;
+    }
+
+    & p {
+      margin-top: 0.375rem;
+    }
+  }
+
+  [data-cards] {
+    display: grid;
+    gap: 3rem clamp(1.5rem, 3vw, 2.75rem);
+
+    @variant links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    & [data-picture] {
+      aspect-ratio: 4 / 3;
+      --slope: 12%;
+    }
+
+    & h3 {
+      margin: 1.25rem 0 0.625rem;
+    }
+
+    & strong {
+      color: var(--navy);
+    }
+
+    &:has(> li:nth-child(4)) {
+      @variant sm {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @variant links {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    & > li:has(h3 a) {
+      position: relative;
+    }
+
+    /* A press anywhere on one opens its page. */
+    & h3 a::after {
+      position: absolute;
+      content: "";
+      inset: 0;
+    }
+
+    & h3 a:hover {
+      color: var(--roof);
+    }
+  }
+
+  /* On wide screens, their best uses, facts and guarantees each start on one line across the three. */
+  @variant links {
+    [data-cards]:has([data-facts]) > li {
+      display: grid;
+      align-content: start;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  [data-facts] {
+    margin-top: 1.125rem;
+
+    & li {
+      padding-block: 0.625rem;
+      border-top: 1px solid var(--line);
+      color: var(--slate);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+
+  [data-guarantee] {
+    padding-top: 0.875rem;
+    border-top: 3px solid var(--roof);
+    color: var(--navy);
+    font:
+      600 1.25rem/1.25 var(--font-label),
+      sans-serif;
+  }
+
+  [data-chooser] {
+  }
+
+  [data-choices] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    & button {
+      min-height: 3.25rem;
+      padding: 0 1.375rem;
+      border: 2px solid var(--field-ink);
+      border-radius: var(--radius-field);
+      color: var(--white);
+      font:
+        600 1.15rem/1.2 var(--font-label),
+        sans-serif;
+
+      &[aria-pressed="true"] {
+        border-color: var(--white);
+        background: var(--white);
+        color: var(--navy);
+      }
+    }
+  }
+
+  [data-answers] {
+    display: grid;
+    margin-top: 2rem;
+
+    & > ul {
+      display: grid;
+      gap: 1.75rem clamp(1.5rem, 3vw, 2.75rem);
+      grid-area: 1 / 1;
+      visibility: hidden;
+
+      @variant links {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    & > [data-shown="true"] {
+      visibility: visible;
+    }
+
+    & li {
+      display: grid;
+      align-content: start;
+      padding-top: 1.25rem;
+      border-top: 3px solid var(--field-ink);
+      column-gap: 0.875rem;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+
+      & > * {
+        grid-column: 2;
+      }
+    }
+
+    & [data-guard-drawing] {
+      width: 100%;
+      margin-bottom: 1.25rem;
+      grid-column: 1 / -1;
+    }
+
+    & [data-fit-mark] {
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0.3rem;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      color: var(--field-ink);
+      grid-column: 1;
+      grid-row: 2 / 5;
+    }
+
+    & h3 {
+      color: var(--white);
+    }
+
+    & strong {
+      margin-block: 0.25rem 0.375rem;
+    }
+
+    & [data-fit="yes"] {
+      border-color: var(--open);
+
+      & :is([data-fit-mark], strong) {
+        color: var(--open);
+      }
+    }
+  }
+
+  [data-tone] [data-lead] {
+    color: inherit;
+    font:
+      600 clamp(1.5rem, 2.2vw, 1.85rem) / 1.25 var(--font-label),
+      sans-serif;
+    text-wrap: balance;
+  }
+
+  [data-options] {
+    display: grid;
+    gap: 3rem clamp(2.25rem, 5vw, 4.75rem);
+
+    @variant links {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    & h3 {
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--field-ink);
+    }
+
+    & li {
+      display: grid;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      grid-template-columns: 7rem minmax(0, 1fr);
+
+      @variant max-links {
+        gap: 1rem;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+      }
+    }
+
+    & strong {
+      color: var(--navy);
+    }
+  }
+
+  /* A white card, for what they fill in. */
+  :is([data-form-card], [data-cost]) {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 5px solid var(--roof);
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  [data-form-card] {
+    align-self: start;
+
+    & h2 {
+      margin-bottom: 1.25rem;
+      font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    }
+
+    & form {
+      display: grid;
+      gap: 0.375rem;
+    }
+
+    & label + p {
+      margin-top: 0.125rem;
+      font-size: 0.95rem;
+    }
+
+    & :is(input, select, textarea) {
+      margin-top: 0.375rem;
+    }
+
+    & textarea {
+      min-height: 8.5rem;
+    }
+
+    & [aria-invalid="true"] {
+      border-color: var(--roof);
+      border-width: 2px;
+    }
+  }
+
+  [data-ways] {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+
+    @variant sm {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    & li {
+      padding-top: 1rem;
+      border-top: 2px solid var(--field-ink);
+    }
+
+    & h3 {
+      margin-bottom: 0.375rem;
+    }
+
+    /* The light has to show on a pale page too. */
+    & [data-open-status] {
+      --open: var(--open-deep);
+
+      &:not([data-open="true"])::before {
+        border-color: var(--slate);
+      }
+    }
+  }
+
+  [data-counties] [data-rows] {
+    display: grid;
+    column-gap: clamp(1.5rem, 3vw, 2.75rem);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  [data-offers] {
+    display: grid;
+    gap: 2.75rem clamp(1.75rem, 4vw, 3.5rem);
+
+    @variant sm {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @variant links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    & li {
+      display: grid;
+      align-content: start;
+      justify-items: start;
+      padding-top: 1.125rem;
+      border-top: 2px solid color-mix(in oklab, var(--field-ink), transparent 60%);
+      gap: 0.5rem;
+    }
+
+    & h3 {
+      color: var(--white);
+    }
+
+    & a {
+      color: var(--white);
+    }
+  }
+
+  :is([data-facts-of], [data-roof-kinds]) {
+    & dt {
+      margin-top: 0.875rem;
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    & dd {
+      color: var(--slate);
+      text-wrap: pretty;
+    }
+  }
+
+  [data-facts-of] {
+    display: grid;
+    gap: 2.75rem clamp(1.75rem, 4vw, 3.5rem);
+
+    @variant sm {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @variant links {
+      grid-template-columns: repeat(3, 1fr);
+
+      &:has(> li:nth-child(4):last-child) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    & li {
+      padding-top: 1rem;
+      border-top: 3px solid var(--roof);
+    }
+  }
+
+  /* The land stands out from the page it's on. */
+  [data-tone="page"] [data-map] {
+    --land: var(--snow-wall);
+  }
+
+  a[href^="tel:"] {
+    white-space: nowrap;
+  }
+
+  /* The town whose page this is. */
+  [data-map] a[aria-current] {
+    color: var(--roof);
+    font-size: 1.2em;
+  }
+
+  [data-coverage] {
+    row-gap: 3rem;
+
+    & > div > svg {
+      width: 100%;
+    }
+
+    & [data-choices] {
+      margin-top: 1rem;
+    }
+
+    & > div > svg + p {
+      margin-top: 1.5rem;
+    }
+
+    & section + section {
+      margin-top: 2.25rem;
+    }
+
+    & h3 {
+      color: var(--white);
+    }
+
+    & section li {
+      display: grid;
+      align-items: start;
+      padding-block: 1rem;
+      border-bottom: 1px solid color-mix(in oklab, var(--field-ink), transparent 60%);
+      column-gap: 1rem;
+      grid-template-columns: 1.875rem minmax(0, 1fr);
+    }
+
+    & section svg {
+      width: 1.875rem;
+      padding: 0.25rem;
+      border: 2px solid var(--field-ink);
+      border-radius: 50%;
+
+      & path {
+        visibility: hidden;
+      }
+    }
+
+    /* What covers the part that's picked. */
+    & [data-covers="true"] {
+      & svg {
+        border-color: var(--open);
+        color: var(--open);
+
+        & path {
+          visibility: visible;
+        }
+      }
+
+      & p {
+        color: var(--white);
+      }
+    }
+  }
+
+  [data-part="picked"] {
+    --finish: var(--roof);
+    --finish-light: var(--roof-bright);
+    --finish-soft: var(--roof-lit);
+    --finish-shade: var(--roof-dark);
+    --finish-line: var(--roof-dark);
+  }
+
+  [data-sheets] {
+    display: grid;
+    gap: 3.5rem clamp(1.75rem, 4vw, 3.5rem);
+
+    @variant sm {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    & [data-picture] {
+      box-shadow: var(--shadow);
+    }
+
+    & h3 {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* Under the title, still a part of it. */
+  h1 span {
+    display: block;
+    margin-top: 0.75rem;
+    font:
+      600 1.6rem/1.2 var(--font-label),
+      sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* The owner's own first words, as they'd write them. */
+  [data-hello] {
+    color: var(--white);
+    font:
+      400 clamp(1.75rem, 3vw, 2.35rem) / 1.25 var(--font-hand),
+      cursive;
+  }
+
+  /* The yard sign, planted in front of a finished job. */
+  [data-planted] {
+    position: relative;
+    margin-top: 1rem;
+
+    & [data-yard-sign] {
+      bottom: 5.25rem;
+    }
+
+    @variant max-links {
+      & [data-yard-sign] {
+        bottom: 4rem;
+      }
+
+      & [data-yard-sign]::before,
+      & [data-yard-sign]::after {
+        height: 4rem;
+      }
+    }
+  }
+
+  [data-map] {
+    --land: var(--snow-page);
+    position: relative;
+    font:
+      600 0.875rem/1 var(--font-label),
+      sans-serif;
+
+    @variant sm {
+      font-size: 1.2rem;
+    }
+
+    @media (width < 22rem) {
+      font-size: 0.75rem;
+    }
+
+    /* Out to the screen's edge, so the names have room. */
+    @variant max-sm {
+      margin-inline: -0.75rem -1.25rem;
+    }
+
+    & svg:not([data-roofline]) {
+      width: 100%;
+    }
+
+    & p {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      font-size: 0.75rem;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+
+      @variant sm {
+        font-size: 1rem;
+      }
+    }
+
+    & li {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+
+      /* Its dot. */
+      &::before {
+        position: absolute;
+        width: 0.75rem;
+        height: 0.75rem;
+        border: 2px solid var(--white);
+        border-radius: 50%;
+        background: var(--roof);
+        content: "";
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    & li:has([data-roofline]) {
+      font-size: 1.4em;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    & [data-roofline] {
+      position: absolute;
+      width: 3.25rem;
+      max-width: none;
+      transform: translate(-50%, -50%);
+
+      @variant sm {
+        width: 5rem;
+      }
+    }
+
+    & :is(a, li > b) {
+      position: absolute;
+      display: flex;
+      min-height: 1.625rem;
+      align-items: center;
+      padding-inline: 0.625rem;
+      white-space: nowrap;
+
+      @variant sm {
+        min-height: 2.75rem;
+        padding-inline: 0.875rem;
+      }
+    }
+
+    & a:hover {
+      color: var(--roof);
+    }
+
+    & [data-side="right"] > * {
+      transform: translateY(-50%);
+    }
+
+    & [data-side="left"] > * {
+      right: 0;
+      transform: translateY(-50%);
+    }
+
+    & [data-side="below"] > * {
+      top: 0.25rem;
+      transform: translateX(-50%);
+    }
+
+    & [data-side="below"] > b {
+      top: 0.5rem;
+
+      @variant sm {
+        top: 0.625rem;
+      }
+    }
+  }
+
+  [data-snow-load] {
+    display: grid;
+    gap: 2.5rem clamp(1.5rem, 3.4vw, 3rem);
+
+    @variant sm {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    & svg {
+      width: 100%;
+    }
+
+    & figcaption {
+      margin-top: 1rem;
+      font:
+        600 1.45rem/1.2 var(--font-label),
+        sans-serif;
+    }
+  }
+
+  [data-roof-kinds] {
+    display: grid;
+    gap: 2rem;
+
+    @variant links {
+      gap: 0;
+      grid-template-columns: repeat(4, 1fr);
+      /* The four are one roof, so the slope runs over all of them. */
+      clip-path: polygon(0 0, 100% 3rem, 100% 100%, 0 100%);
+    }
+
+    & li {
+      display: grid;
+      align-items: start;
+      gap: 1.25rem;
+      grid-template-columns: minmax(6.5rem, 2fr) 3fr;
+
+      @variant links {
+        align-content: start;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    & svg {
+      width: 100%;
+      view-timeline: --roof-in-view;
+
+      @variant links {
+        /* A hair over the next one, so no line shows between them. */
+        width: calc(100% + 1px);
+        max-width: none;
+      }
+    }
+
+    & li > div {
+      @variant links {
+        padding-right: 1.5rem;
+      }
+    }
+
+    & h3 {
+      @variant links {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  /* The metal laid over old shingles, in the color of the dormers' windows. */
+  [data-second-roof] {
+    --roof: var(--glass);
+    --roof-dark: color-mix(in oklab, var(--roof), black 35%);
+    --roof-bright: color-mix(in oklab, var(--roof), white 35%);
+  }
+
+  [data-sliding] {
+    transform: translateY(var(--slides));
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        animation: slide-off linear both;
+        animation-range: cover 30% cover 60%;
+        animation-timeline: --roof-in-view;
+      }
+    }
+  }
+
+  [data-cost] {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+
+    & > p {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--navy);
+      font:
+        600 1.2rem/1.3 var(--font-label),
+        sans-serif;
+    }
+
+    /* Two lines on the narrowest phones, kept free so nothing moves. */
+    & [data-problem] {
+      @media (width < 22rem) {
+        min-height: 2lh;
+      }
+    }
+
+    & output {
+      display: block;
+      font:
+        400 clamp(2.75rem, 5vw, 4rem) / 1.1 var(--font-heading),
+        serif;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  [data-areas] {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    grid-template-columns: 1fr 1fr;
+
+    & li {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      font:
+        600 1.175rem/1.35 var(--font-label),
+        sans-serif;
+    }
+  }
+
+  label {
+    font:
+      600 1.15rem/1.3 var(--font-label),
+      sans-serif;
+  }
+
+  :is(input, select, textarea) {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.875rem;
+    border: 1.5px solid var(--glass);
+    border-radius: var(--radius-field);
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  /* A picture in a stylesheet can't read the names of our colors: the arrow is --roof. */
+  select {
+    appearance: none;
+    padding-right: 2.75rem;
+    background: var(--snow)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23b5121b' stroke-width='2.2'/%3E%3C/svg%3E") no-repeat right
+      1rem center / 0.875rem;
+  }
+
+  [data-problem] {
+    color: var(--brand-soft-foreground);
+    font-weight: 700;
+  }
+
+  [data-number] {
+    display: grid;
+    max-width: 18rem;
+    margin-top: 0.5rem;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem;
+
+    & input {
+      border-inline-width: 0;
+      border-radius: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    & button {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.5rem;
+      line-height: 1;
+
+      &:hover {
+        background: var(--roof);
+      }
+
+      &[aria-disabled="true"] {
+        background: var(--slate);
+      }
+    }
+
+    & button:first-child {
+      border-radius: var(--radius-field) 0 0 var(--radius-field);
+    }
+
+    & button:last-child {
+      border-radius: 0 var(--radius-field) var(--radius-field) 0;
+    }
+  }
+
+  [data-rows] {
+    border-bottom: 1px solid var(--field-ink);
+
+    & li {
+      padding-block: 0.875rem;
+      border-top: 1px solid var(--field-ink);
+      color: var(--navy);
+      font:
+        600 1.175rem/1.35 var(--font-label),
+        sans-serif;
+    }
+  }
+
+  /* Whole sentences are for reading, not for scanning. */
+  [data-rows][data-long="true"] li {
+    color: var(--slate);
+    font: inherit;
+  }
+
+  [data-rows="steps"] {
+    counter-reset: row;
+
+    & li {
+      display: grid;
+      column-gap: 1rem;
+      counter-increment: row;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+
+    & li::before {
+      color: var(--roof);
+      content: counter(row);
+      font:
+        400 2rem/1 var(--font-heading),
+        serif;
+    }
+  }
+
+  /* Each step has its own strap on the downspout, and a number beside it. */
+  [data-steps] {
+    display: grid;
+    align-content: start;
+    gap: 2.75rem;
+    counter-reset: step;
+
+    & li {
+      position: relative;
+      display: grid;
+      column-gap: 1.75rem;
+      counter-increment: step;
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+
+      @variant max-links {
+        column-gap: 1rem;
+        grid-template-columns: 2rem minmax(0, 1fr);
+      }
+    }
+
+    & li::before {
+      color: var(--roof);
+      content: counter(step);
+      font:
+        400 clamp(2.5rem, 4.4vw, 3.75rem) / 0.8 var(--font-heading),
+        serif;
+      grid-row: 1 / 3;
+    }
+
+    & li::after {
+      --reach: calc(var(--edge) + 0.875rem - var(--beside-run) - 5px);
+      position: absolute;
+      top: 0.3rem;
+      left: var(--reach);
+      width: calc(var(--spout) + 10px);
+      height: 15px;
+      content: "";
+
+      @variant max-links {
+        --reach: calc(0.625rem - var(--beside-run) - 3px);
+        width: calc(var(--spout) + 6px);
+        height: 11px;
+      }
+    }
+
+    & li > * {
+      grid-column: 2;
+    }
+
+    & p {
+      margin-top: 0.375rem;
+    }
+  }
+
+  [data-section]:has([data-steps]) [data-spout] {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  [data-faq] {
+    border-bottom: 1px solid var(--field-ink);
+
+    & details {
+      border-top: 1px solid var(--field-ink);
+    }
+
+    & summary {
+      display: flex;
+      min-height: 4rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 0.875rem 0.5rem;
+      margin-inline: -0.5rem;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline-offset: -3px;
+      }
+
+      &::after {
+        width: 0.6rem;
+        height: 0.6rem;
+        flex: none;
+        margin: -0.25rem 0.375rem 0 0;
+        border: solid var(--roof);
+        border-width: 0 2.5px 2.5px 0;
+        content: "";
+        transform: rotate(45deg);
+        transition: transform 200ms;
+      }
+    }
+
+    & [open] summary::after {
+      margin-top: 0.25rem;
+      transform: rotate(225deg);
+    }
+
+    & h3 {
+      font-size: 1.25rem;
+    }
+
+    & p {
+      padding: 0 2rem 1.375rem 0;
+    }
+  }
+
+  [data-gallery] {
+    --gallery-shape: 3 / 2;
+
+    /* The names stand beside the photo, where there's room. */
+    @variant links {
+      display: grid;
+      align-items: start;
+      column-gap: 2rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto 1fr;
+
+      & > * {
+        grid-column: 1;
+      }
+    }
+  }
+
+  [data-photo-frame] {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  [data-photo-frame]:has([data-zoom]:focus-visible) {
+    outline: 3px solid var(--glass);
+    outline-offset: 4px;
+  }
+
+  [data-mark] {
+    padding: 0.375rem 1rem 0.25rem;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    background: var(--white);
+
+    & svg {
+      width: 5.5rem;
+    }
+  }
+
+  [data-arrow] {
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--navy);
+    color: var(--white);
+
+    &:hover {
+      background: var(--roof);
+    }
+
+    &:focus-visible {
+      outline-color: var(--white);
+      outline-offset: -6px;
+    }
+  }
+
+  [data-dots] {
+    margin-top: 0.75rem;
+
+    & button::before {
+      background: var(--slate);
+    }
+
+    & button[aria-current="true"]::before {
+      background: var(--roof);
+    }
+  }
+
+  [data-gallery] > p {
+    text-align: center;
+  }
+
+  [data-names] {
+    justify-content: center;
+    gap: 1rem 0.625rem;
+    margin-top: 1.25rem;
+
+    @variant links {
+      display: grid;
+      margin: 0;
+      grid-column: 2;
+      grid-row: 1 / 4;
+    }
+
+    & button {
+      position: relative;
+      width: 100%;
+      padding: 0 1rem;
+    }
+
+    /* The roof stands on the chosen one, outside it, so no button changes size. */
+    & [aria-hidden] {
+      position: absolute;
+      bottom: 100%;
+      left: 0.875rem;
+    }
+
+    & svg {
+      width: 2.375rem;
+    }
+  }
+
+  [data-full] {
+    --glass: var(--white);
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  [data-rating] strong {
+    margin-right: 0.5rem;
+    color: var(--navy);
+    font:
+      600 1.35rem/1.2 var(--font-label),
+      sans-serif;
+  }
+
+  [data-reviews] {
+    columns: 19rem;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+
+    & li {
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--field-ink);
+      break-inside: avoid;
+    }
+
+    & li:first-child {
+      padding: 0 0 2.75rem;
+      border: 0;
+      column-span: all;
+
+      & blockquote {
+        max-width: 58rem;
+        font:
+          400 clamp(1.35rem, 2.1vw, 1.8rem) / 1.4 var(--font-heading),
+          serif;
+        letter-spacing: -0.015em;
+      }
+    }
+
+    & figcaption {
+      margin-top: 0.75rem;
+      color: var(--slate);
+      font-weight: 700;
+    }
+  }
+
+  [data-call] {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+
+    & h3 {
+      font-size: 1.85rem;
+    }
+
+    & p {
+      max-width: 46rem;
+    }
+
+    & h2 {
+      max-width: 56rem;
+      margin-top: 2.5rem;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      line-height: 1.2;
+    }
+  }
+
+  /* At the start of a section, nothing stands above it to be kept apart from. */
+  [data-run] + [data-call] {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  [data-day] {
+    display: block;
+    color: var(--slate);
+    font:
+      600 1.0625rem/1.3 var(--font-label),
+      sans-serif;
+  }
+
+  [data-cards] [data-day] {
+    margin-bottom: 0.5rem;
+  }
+
+  [data-newest] {
+    position: relative;
+
+    /* A press anywhere on it opens the post. */
+    & h2 a::after {
+      position: absolute;
+      content: "";
+      inset: 0;
+    }
+
+    & h2 a:hover {
+      color: var(--roof);
+    }
+  }
+
+  [data-written] {
+    max-width: 44rem;
+    margin-inline: auto;
+    font-size: 1.125rem;
+
+    & > p:first-child {
+      margin-top: 0;
+      color: var(--navy);
+      font-size: 1.3125rem;
+    }
+
+    & h2 {
+      margin-top: 3rem;
+      font-size: clamp(1.75rem, 2.6vw, 2.2rem);
+    }
+
+    & h3 {
+      margin-top: 2rem;
+    }
+
+    & strong {
+      color: var(--navy);
+    }
+
+    & :is(ul, ol) {
+      margin-top: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    & li {
+      padding-block: 0.75rem;
+      border-top: 1px solid var(--line);
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    & ol {
+      padding-left: 1.5rem;
+      list-style: decimal;
+    }
+  }
+
+  [data-footer] {
+    padding-bottom: 2.25rem;
+
+    & a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    & address {
+      font-style: normal;
+    }
+
+    & h2 {
+      margin-bottom: 0.625rem;
+      font:
+        600 1.2rem/1.2 var(--font-label),
+        sans-serif;
+      letter-spacing: 0.01em;
+    }
+  }
+
+  [data-footer-top] {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    margin-bottom: 3.5rem;
+
+    & img {
+      width: 14.5rem;
+    }
+
+    & p {
+      max-width: 34rem;
+    }
+
+    @variant links {
+      grid-template-columns: auto 1fr;
+    }
+  }
+
+  /* Three groups: where they are, how to reach them, and when. */
+  [data-contact-info] {
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin-bottom: 3rem;
+    padding-block: 1.75rem;
+    border: solid color-mix(in oklab, var(--field-ink), transparent 75%);
+    border-width: 1px 0;
+
+    @variant links {
+      grid-template-columns: 1fr 1fr auto;
+    }
+
+    & h2 {
+      margin: 0;
+      grid-column: 1 / -1;
+    }
+
+    & address {
+      display: contents;
+    }
+
+    & :is(a, span) {
+      display: block;
+    }
+
+    & p {
+      line-height: 1.75;
+    }
+
+    & [data-open-status] {
+      color: var(--white);
+      font-weight: 700;
+
+      &::before {
+        top: 0.5em;
+      }
+    }
+  }
+
+  [data-columns] {
+    gap: 2.5rem 1rem;
+    grid-template-columns: 1fr 1fr;
+
+    @variant links {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    & > :last-child {
+      grid-column: span 2;
+    }
+  }
+
+  [data-towns] {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  [data-towns] li {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+  }
+
+  [data-small-print] {
+    min-height: 6.5rem;
+    align-content: end;
+    gap: 0;
+    padding-right: 9rem;
+    font-size: 0.95rem;
+
+    & > :last-child a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    @variant max-links {
+      padding-right: 6rem;
+    }
+  }
+}
+
+/* For people who set their own colors: what a background showed, a border or their own highlight shows. */
+@media (forced-colors: active) {
+  [data-look="main"] {
+    border: 2px solid;
+  }
+
+  [aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  /* Its lettering is dark. */
+  [data-logo] img {
+    background: var(--white);
+  }
+
+  [data-dots] button::before,
+  [data-map] li::before,
+  [data-open-status][data-open="true"]::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* Things under each other. */
+@utility stack {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+
+  & > [data-look] {
+    justify-self: start;
+  }
+}
+
+/* A heading and its words side by side, or words and a photo. */
+@utility beside {
+  display: grid;
+  gap: 3rem clamp(2.25rem, 5vw, 4.75rem);
+
+  /* Under each other on a phone, a heading stays close to its words. */
+  &:has(> :is(h2, p):first-child) {
+    row-gap: 1.5rem;
+  }
+
+  @variant links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@keyframes slide-off {
+  from {
+    transform: none;
+  }
+}
