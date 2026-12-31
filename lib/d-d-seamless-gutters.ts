@@ -38,7 +38,7 @@ export const business: Business = {
   timeZone: "America/Detroit",
   phone: "(989) 555-0123", // DEMO
   email: "hello@example.com", // DEMO
-  url: "https://d-d-seamless-gutters.vercel.app", // DEMO
+  url: "https://d-and-d-seamless-gutters.vercel.app", // DEMO
   hours: {
     0: null,
     1: { open: 8, close: 17 },
