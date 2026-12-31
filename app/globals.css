@@ -2329,6 +2329,14 @@
   }
 }
 
+/* A drawing is as wide as its place. Without this, an iPhone makes up its own size. */
+@layer base {
+  svg:not([width]) {
+    width: 100%;
+    height: auto;
+  }
+}
+
 /* Things under each other. */
 @utility stack {
   display: grid;
