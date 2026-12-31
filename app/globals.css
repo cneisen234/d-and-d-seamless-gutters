@@ -1188,6 +1188,11 @@
       }
     }
 
+    /* Without a width, an iPhone makes up its own size. */
+    & svg {
+      width: 100%;
+    }
+
     & strong {
       color: var(--navy);
     }
@@ -2326,14 +2331,6 @@
   [data-open-status][data-open="true"]::before {
     background: CanvasText;
     forced-color-adjust: none;
-  }
-}
-
-/* A drawing is as wide as its place. Without this, an iPhone makes up its own size. */
-@layer base {
-  svg:not([width]) {
-    width: 100%;
-    height: auto;
   }
 }
 
